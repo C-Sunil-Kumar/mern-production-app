@@ -2,9 +2,9 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { User } from './auth.model.js';
 
-const generateToken = (userId) => {
+const generateToken = (user) => {
     return jwt.sign(
-        { id: userId },//payload
+        { id: user._Id, role: user.role },//payload
         process.env.JWT_SECRET, //secret
         { expiresIn: '1d' }// option
     );
@@ -35,6 +35,8 @@ export const loginUser = async ({ email, password }) => {
     if (!isMatch) {
         throw new Error('Invalid Password')
     }
-    const token = generateToken(user._id);
+    const token = generateToken(user);
     return { user, token }
 }
+
+//logout can  be directly added to controller since it doent need any validations or db access
