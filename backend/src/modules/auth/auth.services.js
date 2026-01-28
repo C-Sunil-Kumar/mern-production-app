@@ -1,11 +1,12 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { User } from './auth.model.js';
+import { env } from '../../config/env.js';
 
 const generateToken = (user) => {
     return jwt.sign(
         { id: user._Id, role: user.role },//payload
-        process.env.JWT_SECRET, //secret
+        env.jwtSecret, //secret
         { expiresIn: '1d' }// option
     );
 };

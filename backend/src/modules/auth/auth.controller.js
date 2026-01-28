@@ -1,5 +1,6 @@
 import { registerUser, loginUser } from "./auth.services.js";
 import { registerSchema, loginSchema } from "./auth.validations.js";
+import { env } from '../../config/env.js';
 
 export const register = async (req, res, next) => {
     try {
@@ -32,7 +33,7 @@ export const login = async (req, res, next) => {
 
         res.cookie('token', token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
+            secure: env.nodeEnv === 'production',
             sameSite: 'strict'
         })
 
@@ -48,7 +49,7 @@ export const login = async (req, res, next) => {
 export const logout = (req, res) => {
     res.clearCookie('token', {
         httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
+        secure: env.nodeEnv === 'production',
         sameSite: 'strict'
     });
     res.status(200).json({ message: 'logged out successfully' })
